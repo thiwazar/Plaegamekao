@@ -4,12 +4,12 @@
   "sourceSize": 857964544,
   "targetSize": 896274432,
   "sourceSha256": "291b197d6f9e7ac77985ad2c88d23501523a6085b2bbe8ac1491f167ee34d70d",
-  "targetSha256": "73a5095e3521a14572a9fddcec8bfe2fd64eb71c7e2caf949fb1f634e673976f",
-  "outName": "Crimson Gem Saga TH v1.0.5.iso",
-  "commandCount": 1428,
-  "commandsUrl": "commands-v1.0.5.bin",
-  "commandsSha256": "84df795d84fd545a40702329fa626159c00c221e22f90c28b4c67cf46c8268ef",
-  "literalPoolSize": 166094060,
+  "targetSha256": "492f79ee48360fc9e31c23919882ce47823b3456956c992c6d24653e84bb7f31",
+  "outName": "Crimson Gem Saga TH v1.0.6.iso",
+  "commandCount": 1500,
+  "commandsUrl": "commands-v1.0.6.bin",
+  "commandsSha256": "2ad88b400f7835b4aa2ad6fa745128227f2cbf6eac2fcac7383285958573deb3",
+  "literalPoolSize": 166096358,
   "parts": [
     {
       "url": "parts/000-04e19f3463fc.bin",
@@ -354,6 +354,14 @@
       "sha256": "235529eda67db64ba803c719203b683d07c0d36514430242430f5ff1811615d5",
       "rawSize": 3469,
       "rawSha256": "235529eda67db64ba803c719203b683d07c0d36514430242430f5ff1811615d5"
+    },
+    {
+      "url": "parts/battle-menu-bdec4ada8d93.bin",
+      "codec": "raw",
+      "size": 2298,
+      "sha256": "bdec4ada8d93c50773f81f6a387b41bfee95755a147442051d16b9de1284b978",
+      "rawSize": 2298,
+      "rawSha256": "bdec4ada8d93c50773f81f6a387b41bfee95755a147442051d16b9de1284b978"
     }
   ]
 }
