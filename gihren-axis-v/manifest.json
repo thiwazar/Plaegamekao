@@ -1,0 +1,119 @@
+{
+  "format": "GGWEB1",
+  "version": 1,
+  "sourceSize": 1408411648,
+  "targetSize": 1417476096,
+  "sourceSha256": "bed3c7322dc571fc1e164cb16bfbec27ee034678f3a0dcd51603c12236438183",
+  "targetSha256": "3d5b8ac3ab16e4dc18f21a5df262076a05cedcd16adfd126bcc1b32a18f8b561",
+  "outName": "Gihrens Greed - Menace of Axis V (Thai v1.0 Beta).iso",
+  "commandCount": 8528,
+  "commandsUrl": "compact-commands.bin",
+  "commandsSha256": "d31fe81ab6ee19748a5b340196a4c441459d3342bebea941dcebfdfcc1848ead",
+  "literalPoolSize": 51368504,
+  "parts": [
+    {
+      "url": "parts/compact-000-d8a960e29204.bin",
+      "codec": "deflate",
+      "size": 641051,
+      "sha256": "d8a960e29204825b2ee06138c723812cd40d6954b72ab62842a053af838bdfb8",
+      "rawSize": 4195044,
+      "rawSha256": "b2ee110596d474f1d5b8e2ed3f3742c4f133b288d1b2e0e7648b85b1feb94b87"
+    },
+    {
+      "url": "parts/compact-001-642c11e6e5a3.bin",
+      "codec": "deflate",
+      "size": 314918,
+      "sha256": "642c11e6e5a3bc9c4ade626ffc08ca74291c2bb0e69ccadd4dcba90d6aec6e25",
+      "rawSize": 4197820,
+      "rawSha256": "7a0b431cd80072ba46036d90880ade4019ffd5a4244e9bdb6f7c4659694eda5a"
+    },
+    {
+      "url": "parts/compact-002-732cbb9947d2.bin",
+      "codec": "deflate",
+      "size": 269803,
+      "sha256": "732cbb9947d22ef35a03469f925e00e7df27b77989e6fb4ddc5e63e57887dcb7",
+      "rawSize": 4200728,
+      "rawSha256": "416b59101a1be713a922acd60e3bd2cf5047989a3dc36d84f636dcebf2bd17d5"
+    },
+    {
+      "url": "parts/compact-003-37cc35856732.bin",
+      "codec": "deflate",
+      "size": 224220,
+      "sha256": "37cc35856732040af6392e914516ed2d7c283a264e433011b1805c579268ca66",
+      "rawSize": 4202732,
+      "rawSha256": "91785a23eb8e554a007343384b64e690aacf814480ff6ba02a376e6bea1ba634"
+    },
+    {
+      "url": "parts/compact-004-3bbf76288258.bin",
+      "codec": "deflate",
+      "size": 357558,
+      "sha256": "3bbf76288258fc2ffcd9bdf5b8b55edaf54dda5ecc68d912ecc0523010c32670",
+      "rawSize": 4196560,
+      "rawSha256": "ab1f56b3116466064653bd9f3a8206ab36f3afd78660e4b0efde1d4d3d11be9d"
+    },
+    {
+      "url": "parts/compact-005-eef54a139bff.bin",
+      "codec": "deflate",
+      "size": 330815,
+      "sha256": "eef54a139bff1f46156dfb6b7b5e12f2737d71d10ad9deea04db443986c7c2e8",
+      "rawSize": 4204256,
+      "rawSha256": "becdf3b6ed7fbe0b8f4c78475c2e304cc554f671b5e869d1e3aaa151464bb7cb"
+    },
+    {
+      "url": "parts/compact-006-36490b2edc25.bin",
+      "codec": "deflate",
+      "size": 316682,
+      "sha256": "36490b2edc2548bfe2c9c9a3bae3c904a995e4348e435641bd72c21b3b7e554d",
+      "rawSize": 4201980,
+      "rawSha256": "6ab39927e3877786588afecdff50916927b197e91bc7475c49835c49a4686320"
+    },
+    {
+      "url": "parts/compact-007-1257a3f58300.bin",
+      "codec": "deflate",
+      "size": 311027,
+      "sha256": "1257a3f58300623e565588501acaf797eb9d8143600ff3a5de95515c0020b5e2",
+      "rawSize": 4196712,
+      "rawSha256": "61dab5c5a6c87af821917ea3a5d060fc78d5c66de200a45c2ccac6f066cb2fb7"
+    },
+    {
+      "url": "parts/compact-008-bab84810c8d0.bin",
+      "codec": "deflate",
+      "size": 303401,
+      "sha256": "bab84810c8d0f8d6f1543de2a11c134a052caacfefd90fc227e2b4eb8c05f42a",
+      "rawSize": 4194420,
+      "rawSha256": "47013fa672010ba99594a4f6fffdfbf95487b692431ac383855c1c9f9aaffd0e"
+    },
+    {
+      "url": "parts/compact-009-bf7fd908a5f9.bin",
+      "codec": "deflate",
+      "size": 348285,
+      "sha256": "bf7fd908a5f9f650f3b90b8ab009db1cc998ea5ee374146181918ab229ebd46b",
+      "rawSize": 4241148,
+      "rawSha256": "d91409a05c98bbc22867e8211441b5f7dad0258a857242eaf75a2480f3b1abe1"
+    },
+    {
+      "url": "parts/compact-010-3472943f5dbf.bin",
+      "codec": "deflate",
+      "size": 314309,
+      "sha256": "3472943f5dbf880204107623679a0a58160e20d3278d12d7c7845bba6dc9c439",
+      "rawSize": 4207172,
+      "rawSha256": "27545a445e1479c58d6701f9131c95daefb068f40deb830316366c93af5d9c80"
+    },
+    {
+      "url": "parts/compact-011-30a042edaff1.bin",
+      "codec": "deflate",
+      "size": 584054,
+      "sha256": "30a042edaff1d19ca061f2be8b6b35f81abafe98fac5ae1369bd1db8676db42d",
+      "rawSize": 4196044,
+      "rawSha256": "8b7a9a8e1f41bb44a4f9145cebda51f7999c31ce5e64efbdee62364ffd3d2f87"
+    },
+    {
+      "url": "parts/compact-012-4da1413783f7.bin",
+      "codec": "deflate",
+      "size": 324587,
+      "sha256": "4da1413783f7dfdaccfce428b3c3804a304dd83867487874e67688d4a4e33465",
+      "rawSize": 933888,
+      "rawSha256": "c039e8adbe10e73cc51c6cbc02b21428c1fe1e5296d3a920bac391c5008aa677"
+    }
+  ]
+}
