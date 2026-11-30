@@ -1,34 +1,63 @@
 <!doctype html>
 <html lang="th">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>คัมไร v1.0 | เพจแปลเกมเก่า</title>
+<link rel="stylesheet" href="../pgk-theme.css?v=20261022-1">
 <style>
-:root{color-scheme:dark}body{margin:0;background:#0d0f14;color:#eee;font:1rem/1.65 system-ui,sans-serif}main{max-width:56rem;margin:auto;padding:1.5rem}a{color:#9dbdff}.game{display:grid;grid-template-columns:minmax(0,16rem) 1fr;gap:1.5rem;margin-top:1.5rem}img{display:block;width:100%;border-radius:.4rem}h1{margin:0}section{border:1px solid #363b47;background:#171a21;border-radius:.5rem;padding:1rem;margin-top:1rem}input{max-width:100%;margin:.5rem 0 1rem}button{font:inherit;padding:.45rem 1rem}output{display:block;margin-top:.75rem}@media(max-width:620px){.game{grid-template-columns:1fr}.game img{max-width:16rem}}
+  body { margin: 0; min-height: 100vh; font: 1rem/1.65 Tahoma, system-ui, sans-serif; }
+  main { max-width: 65rem; margin: 0 auto; padding: 0 1rem 2rem; }
+  .game, .patcher { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: 1rem; box-shadow: 0 8px 24px #5c42191a; }
+  .game { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 1.75rem); }
+  .game img { display: block; width: 100%; border-radius: .55rem; border: 1px solid var(--line); }
+  h1, h2 { margin-block: 0 .5rem; }
+  .badge { display: inline-block; margin-right: .35rem; padding: .1rem .55rem; border: 1px solid; border-radius: .45rem; font-size: .88em; }
+  .release { padding: .75rem 1rem; border: 1px solid; border-radius: .6rem; }
+  .release p { margin: .25rem 0; }
+  .patcher { margin-top: 1rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; margin-top: .35rem; }
+  .controls input { box-sizing: border-box; max-width: 100%; font: inherit; border: 1px solid; border-radius: .5rem; padding: .4rem; }
+  button, .download { font: inherit; font-weight: bold; padding: .5rem .9rem; border: 1px solid; border-radius: .5rem; cursor: pointer; }
+  .download:not([hidden]) { display: inline-block; text-decoration: none; }
+  output:not(:empty) { display: block; margin: .75rem 0; }
+  @media (max-width: 600px) {
+    .game { grid-template-columns: 1fr; }
+    .game img { max-width: 13rem; }
+  }
 </style>
+</head>
+<body class="pgk-theme pgk-detail">
+<header class="pgk-brandbar">
+  <a href="../index.html"><img src="../translator-bear.webp" alt="">เพจแปลเกมเก่า</a>
+  <a class="pgk-back" href="../index.html">กลับหน้ารวมเกม</a>
+</header>
 <main>
-<a href="../index.html">กลับหน้ารวมเกม</a>
-<article class="game">
+<article class="game card">
 <img src="cover.png" alt="ปกภาษาไทยคัมไร">
 <div>
 <h1>คัมไร (Khamrai)</h1>
-<p>PlayStation · RPG · ภาษาไทย v1.0</p>
+<p><span class="badge">PlayStation</span> <span class="badge">RPG</span> <span class="badge">ภาษาไทย v1.0</span></p>
 <p>เมื่อความขัดแย้งระหว่างเทพกับมนุษย์ปะทุขึ้น สองตัวเอกพาเราไปเห็นเหตุการณ์จากคนละฝั่ง สลับติดตามการเดินทางของทั้งคู่ แล้วค่อย ๆ ปะติดปะต่อว่าอะไรทำให้สองฝ่ายต้องหันดาบเข้าหากัน</p>
 <p>แปลโดยเพจแปลเกมเก่า · อ้างอิงฉบับอังกฤษ v1.0 Standard ของ <a href="https://github.com/chivien99999/khamrai-english">chivien</a> โดยไฟล์ฐานที่ใช้มาจาก RetroGameTalk</p>
-<p><time datetime="2026-11-30T08:16:30+07:00">30 พฤศจิกายน 2569</time> · เกมใหม่ · ภาษาไทย v1.0</p>
-<p>แปลโดยเพจแปลเกมเก่า · บทสนทนา เมนู ป้ายชื่อ และปกไทย · ใช้ BIN English v1.0 Standard จาก RetroGameTalk · ทดสอบหน้าไตเติลและบทสนทนาช่วงต้นใน DuckStation ยังไม่ได้ยืนยันเซฟ/โหลดเมมโมรีการ์ดหรือเล่นจนจบ</p>
+<div class="release notice">
+<p><time datetime="2026-11-30T08:37:52+07:00">30 พฤศจิกายน 2569</time> · อัปเดตธีมหน้าเกม · ภาษาไทย v1.0</p>
+<p>ปรับหน้าเกมให้เข้ากับธีมเพจแปลเกมเก่า ทดสอบหน้าไตเติลและบทสนทนาช่วงต้นใน DuckStation แล้ว การเซฟและโหลดผ่านเมมโมรีการ์ดกับการเล่นจนจบยังรอผลทดสอบ</p>
+</div>
 </div>
 </article>
-<section>
+<section class="patcher">
 <h2>แพตช์ภาษาไทยบนเว็บ</h2>
 <p>เลือกไฟล์ .bin ของ Khamrai ฉบับ English v1.0 Standard ระบบจะตรวจ SHA-256 และสร้างไฟล์ <strong>Khamrai (Thai).bin</strong> แยกให้ในเบราว์เซอร์ ไฟล์ฐานจะอยู่บนเครื่องของคุณตลอด</p>
-<p>แพตช์ผ่านหน้านี้เท่านั้น</p>
-<label for="disc">ไฟล์ BIN ฉบับอังกฤษ v1.0 Standard</label><br>
-<input id="disc" type="file" accept=".bin"><br>
+<label for="disc">ไฟล์ BIN ฉบับอังกฤษ v1.0 Standard</label>
+<div class="controls">
+<input id="disc" type="file" accept=".bin">
 <button id="apply" type="button">แพตช์ภาษาไทย</button>
+</div>
 <output id="status" role="status" aria-live="polite"></output>
-<a id="download" hidden download="Khamrai (Thai).bin">ดาวน์โหลด Khamrai (Thai).bin</a>
+<a class="download" id="download" hidden download="Khamrai (Thai).bin">ดาวน์โหลด Khamrai (Thai).bin</a>
 </section>
 </main>
 <script type="module" src="page.mjs"></script>
+</body>
 </html>
