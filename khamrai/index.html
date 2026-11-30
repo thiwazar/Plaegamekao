@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คัมไร v1.0 | เพจแปลเกมเก่า</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#0d0f14;color:#eee;font:1rem/1.65 system-ui,sans-serif}main{max-width:56rem;margin:auto;padding:1.5rem}a{color:#9dbdff}.game{display:grid;grid-template-columns:minmax(0,16rem) 1fr;gap:1.5rem;margin-top:1.5rem}img{display:block;width:100%;border-radius:.4rem}h1{margin:0}section{border:1px solid #363b47;background:#171a21;border-radius:.5rem;padding:1rem;margin-top:1rem}input{max-width:100%;margin:.5rem 0 1rem}button{font:inherit;padding:.45rem 1rem}output{display:block;margin-top:.75rem}@media(max-width:620px){.game{grid-template-columns:1fr}.game img{max-width:16rem}}
+</style>
+<main>
+<a href="../index.html">กลับหน้ารวมเกม</a>
+<article class="game">
+<img src="cover.png" alt="ปกภาษาไทยคัมไร">
+<div>
+<h1>คัมไร (Khamrai)</h1>
+<p>PlayStation · RPG · ภาษาไทย v1.0</p>
+<p>เมื่อความขัดแย้งระหว่างเทพกับมนุษย์ปะทุขึ้น สองตัวเอกพาเราไปเห็นเหตุการณ์จากคนละฝั่ง สลับติดตามการเดินทางของทั้งคู่ แล้วค่อย ๆ ปะติดปะต่อว่าอะไรทำให้สองฝ่ายต้องหันดาบเข้าหากัน</p>
+<p>แปลโดยเพจแปลเกมเก่า · อ้างอิงฉบับอังกฤษ v1.0 Standard ของ <a href="https://github.com/chivien99999/khamrai-english">chivien</a> โดยไฟล์ฐานที่ใช้มาจาก RetroGameTalk</p>
+<p><time datetime="2026-11-30T08:16:30+07:00">30 พฤศจิกายน 2569</time> · เกมใหม่ · ภาษาไทย v1.0</p>
+<p>แปลโดยเพจแปลเกมเก่า · บทสนทนา เมนู ป้ายชื่อ และปกไทย · ใช้ BIN English v1.0 Standard จาก RetroGameTalk · ทดสอบหน้าไตเติลและบทสนทนาช่วงต้นใน DuckStation ยังไม่ได้ยืนยันเซฟ/โหลดเมมโมรีการ์ดหรือเล่นจนจบ</p>
+</div>
+</article>
+<section>
+<h2>แพตช์ภาษาไทยบนเว็บ</h2>
+<p>เลือกไฟล์ .bin ของ Khamrai ฉบับ English v1.0 Standard ระบบจะตรวจ SHA-256 และสร้างไฟล์ <strong>Khamrai (Thai).bin</strong> แยกให้ในเบราว์เซอร์ ไฟล์ฐานจะอยู่บนเครื่องของคุณตลอด</p>
+<p>แพตช์ผ่านหน้านี้เท่านั้น</p>
+<label for="disc">ไฟล์ BIN ฉบับอังกฤษ v1.0 Standard</label><br>
+<input id="disc" type="file" accept=".bin"><br>
+<button id="apply" type="button">แพตช์ภาษาไทย</button>
+<output id="status" role="status" aria-live="polite"></output>
+<a id="download" hidden download="Khamrai (Thai).bin">ดาวน์โหลด Khamrai (Thai).bin</a>
+</section>
+</main>
+<script type="module" src="page.mjs"></script>
+</html>
