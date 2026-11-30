@@ -21,12 +21,21 @@ export async function applyThai(file, loadSectors, onVerified = () => {}) {
   const view = new DataView(records);
   const target = new Uint8Array(buffer);
   let previous = -1;
+  let cursor = 0;
+  const parts = [];
   for (let offset = 0; offset < records.byteLength; offset += recordSize) {
     const sector = view.getUint32(offset, true);
     if (sector <= previous || sector >= discSize / sectorSize) throw new Error('ตำแหน่งข้อมูลแพตช์ไม่ถูกต้อง');
-    target.set(new Uint8Array(records, offset + 4, sectorSize), sector * sectorSize);
+    const start = sector * sectorSize;
+    const replacement = new Uint8Array(records, offset + 4, sectorSize);
+    target.set(replacement, start);
+    if (cursor < start) parts.push(file.slice(cursor, start));
+    parts.push(replacement);
+    cursor = start + sectorSize;
     previous = sector;
   }
   if (await sha256(buffer) !== resultHash) throw new Error('ผลตรวจไฟล์ภาษาไทยไม่ตรงกับไฟล์ที่เผยแพร่');
-  return buffer;
+  if (cursor < discSize) parts.push(file.slice(cursor));
+  return new Blob(parts, {type: 'application/octet-stream'});
 }
+

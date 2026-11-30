@@ -38,7 +38,7 @@ button.addEventListener('click', async () => {
     const result = await applyThai(file, loadSectors, () => {
       status.textContent = 'ไฟล์ฐานตรงรุ่น กำลังสร้างและตรวจไฟล์ภาษาไทย…';
     });
-    objectUrl = URL.createObjectURL(new Blob([result], {type: 'application/octet-stream'}));
+    objectUrl = URL.createObjectURL(result);
     download.href = objectUrl;
     download.hidden = false;
     status.textContent = 'สร้างไฟล์ภาษาไทยเรียบร้อย';
