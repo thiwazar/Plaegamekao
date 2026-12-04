@@ -14,7 +14,7 @@
 <section><h2>แปะแพตช์บนเว็บ</h2><p>ใช้ Chrome หรือ Edge บนคอมพิวเตอร์ เลือกโฟลเดอร์เกมต้นฉบับที่ถอดรหัสแล้วและ ZIP ด้านบน จากนั้นเลือกโฟลเดอร์ว่างสำหรับเกมภาษาไทย เตรียมพื้นที่ว่าง 4 GB เบราว์เซอร์อ่านและเขียนไฟล์บนเครื่องของคุณ</p>
 <form><label>1. โฟลเดอร์เกมต้นฉบับ PCSG01179 <input id="source" type="file" webkitdirectory multiple required></label>
 <label>2. ไฟล์ ZIP rePatch v1.0 <input id="archive" type="file" accept=".zip" required></label>
-<button id="apply" type="submit">เลือกโฟลเดอร์ปลายทางและแปะแพตช์</button></form><p id="status" role="status" aria-live="polite"></p></section>
+<button id="apply" type="submit" disabled>เลือกโฟลเดอร์ปลายทางและแปะแพตช์</button></form><p id="status" role="status" aria-live="polite"></p></section>
 <section><h2>วิธีใช้กับ Vita3K</h2><ol><li>ปิดเกมกับ Vita3K สำรองโฟลเดอร์เกมและเซฟใน <code>ux0/user/&lt;รหัสผู้ใช้&gt;/savedata/PCSG01179</code></li><li>คัดลอกไฟล์ภายในโฟลเดอร์ผลลัพธ์จากหน้าเว็บไปที่ <code>ux0/app/PCSG01179</code> หากใช้ ZIP โดยตรง ให้คัดลอกเฉพาะสิ่งที่อยู่ใน <code>rePatch/PCSG01179/</code> ไปที่เดียวกัน</li><li>ตรวจว่า <code>eboot.bin</code> อยู่ใน <code>ux0/app/PCSG01179/</code> เปิด Vita3K ด้วย Vulkan แล้วเข้าเกม ป้ายหน้าไตเติลจะขึ้นว่า “กดปุ่มใดก็ได้”</li></ol></section>
 <section><h2>บันทึกรุ่น v1.0</h2><time datetime="2026-12-04">4 ธันวาคม 2569</time><p>เพิ่มป้ายไตเติลไทย ฟอนต์ไทย และข้อความฝังภาพวิดีโอ 142 รายการที่ตรวจจากคลิปหลังเข้ารหัส ตรวจไฟล์ rePatch ทั้ง 98 ไฟล์เทียบกับชุดติดตั้งแล้ว</p><p>ยังยืนยันการเซฟแล้วโหลดช่องเดิม ตัว ำ ในบทสนทนาฉากแรก และการเล่นจบทุกเส้นทางไม่ได้ มีรายงานเสียงโทรศัพท์ดังต่อเนื่อง รุ่นนี้ยังไม่ได้ทดสอบบนเครื่อง PS Vita จริง</p></section>
 </main></body></html>

@@ -62,6 +62,7 @@ export async function applyPatch(files, archive, root, report) {
   }
 }
 
+submit.disabled = !window.showDirectoryPicker;
 if (!window.showDirectoryPicker) {
   submit.disabled = true;
   status.textContent = "เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์ปลายทาง ใช้ Chrome หรือ Edge บนคอมพิวเตอร์ หรือดาวน์โหลด rePatch ด้านบน";
