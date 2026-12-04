@@ -1,0 +1,83 @@
+const archiveHash = "d3f85f0e0e04886f49be9fdd61cfbb43b2a3c6d9fd8b584aedb037cfb2972184";
+const status = document.querySelector("#status");
+const submit = document.querySelector("#apply");
+
+async function verify(stream, digest, path, writer) {
+  const hash = await hashwasm.createSHA256();
+  const reader = stream.getReader();
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      hash.update(value);
+      if (writer) await writer.write(value);
+    }
+    const actual = hash.digest();
+    if (!(Array.isArray(digest) ? digest.includes(actual) : actual === digest)) {
+      throw Error("SHA-256 ไม่ตรงกับรุ่นที่รองรับ · " + path);
+    }
+    if (writer) await writer.close();
+    return actual;
+  } catch (error) {
+    if (writer) await writer.abort().catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+async function destination(root, path) {
+  const parts = path.split("/");
+  const name = parts.pop();
+  for (const part of parts) root = await root.getDirectoryHandle(part, { create: true });
+  return (await root.getFileHandle(name, { create: true })).createWritable();
+}
+
+export async function applyPatch(files, archive, root, report) {
+  for await (const _ of root.keys()) throw Error("กรุณาเลือกโฟลเดอร์ปลายทางที่ว่าง");
+  const response = await fetch(new URL("./manifest.json", import.meta.url));
+  if (!response.ok) throw Error("โหลดรายการไฟล์รุ่น v1.0 ไม่สำเร็จ");
+  const { sources, updates, installedModules } = await response.json();
+  const paths = Object.keys(sources);
+  const inputs = new Map(Array.from(files, file => [
+    file.webkitRelativePath.split("/").slice(1).join("/"), file
+  ]));
+  for (const path of paths) if (!inputs.has(path)) throw Error("ไม่พบไฟล์ต้นฉบับ · " + path);
+  if (archive.size !== 2140711109) throw Error("ขนาด ZIP ไม่ตรงกับ rePatch v1.0");
+  report("กำลังตรวจ SHA-256 ของ ZIP rePatch");
+  await verify(archive.stream(), archiveHash, archive.name);
+  const verified = new Map();
+  for (const [index, path] of paths.entries()) {
+    report(`ตรวจต้นฉบับ ${index + 1}/${paths.length} · ${path}`);
+    const accepted = [sources[path], updates[path]?.[3], installedModules[path]];
+    verified.set(path, await verify(inputs.get(path).stream(), accepted, path));
+  }
+  for (const [index, path] of paths.entries()) {
+    report(`สร้างโฟลเดอร์เกมไทย ${index + 1}/${paths.length} · ${path}`);
+    const update = updates[path];
+    const stream = update
+      ? archive.slice(update[0], update[0] + update[1]).stream().pipeThrough(new DecompressionStream("deflate-raw"))
+      : inputs.get(path).stream();
+    await verify(stream, update ? update[3] : verified.get(path), path, await destination(root, path));
+  }
+}
+
+if (!window.showDirectoryPicker) {
+  submit.disabled = true;
+  status.textContent = "เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์ปลายทาง ใช้ Chrome หรือ Edge บนคอมพิวเตอร์ หรือดาวน์โหลด rePatch ด้านบน";
+}
+document.querySelector("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  submit.disabled = true;
+  try {
+    const root = await window.showDirectoryPicker({ mode: "readwrite" });
+    await applyPatch(document.querySelector("#source").files, document.querySelector("#archive").files[0],
+      root, text => { status.textContent = text; });
+    status.textContent = "สร้างโฟลเดอร์เกมไทย v1.0 สำเร็จ ตรวจ SHA-256 ครบ 518 ไฟล์แล้ว";
+  } catch (error) {
+    status.textContent = error.name === "AbortError" ? "ยกเลิกแล้ว" :
+      error.message + " · หากเริ่มเขียนไฟล์แล้ว ให้เลือกโฟลเดอร์ว่างใหม่เมื่อลองอีกครั้ง";
+  } finally {
+    submit.disabled = false;
+  }
+});

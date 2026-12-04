@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catherine: Full Body ภาษาไทย v1.0 | แปลเกมเก่า</title>
+<link rel="stylesheet" href="../pgk-theme.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#211421;color:#f7eef3;font:1rem/1.7 "Noto Sans Thai",system-ui,sans-serif}main{max-width:920px;margin:auto;padding:clamp(18px,5vw,48px)}a{color:#ffc1dd}header{display:grid;grid-template-columns:minmax(160px,32%) 1fr;align-items:center;gap:clamp(18px,4vw,40px);margin:24px 0}img{display:block;width:100%;border-radius:10px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:.25em 0}h2{line-height:1.3}section{border-top:1px solid #75536b;padding:14px 0}label,input{display:block;margin:.6em 0}button,.download{display:inline-block;border:0;background:#ffbddb;color:#32142c;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;text-decoration:none}button{cursor:pointer}button:disabled{opacity:.55}code{overflow-wrap:anywhere}#status{min-height:2em}small{color:#e0c9d6}@media(max-width:580px){header{grid-template-columns:1fr}img{width:min(65%,240px)}}
+</style><script defer src="../vendor/sha256.umd.min.js"></script><script type="module" src="./app.mjs"></script></head>
+<body><main><nav><a href="../index.html">← กลับไปคลังเกมแปลไทย</a></nav>
+<header><img src="./cover.png" alt="ปกโปรโมตแพตช์ Catherine: Full Body ช่วงเบต้า"><div><small>PS Vita · ญี่ปุ่น · PCSG01179</small><h1>Catherine: Full Body</h1><strong>แพตช์ภาษาไทย v1.0</strong>
+<p>ทุกคืนที่หลับ วินเซนต์ต้องปีนหอคอยที่พังลงใต้เท้า ตื่นมาก็ต้องรับมือกับความสัมพันธ์ที่ยิ่งแก้ยิ่งพันกัน เมื่อหญิงสาวสามคนเข้ามาเปลี่ยนชีวิต คำตอบที่เขาเลือกในยามตื่นจะพาเขารอดจากฝันร้ายได้ไหม?</p></div></header>
+<section><h2>ดาวน์โหลด rePatch v1.0</h2><p>สำหรับเกมญี่ปุ่นรุ่น 01.00 ที่ติดตั้งบน Vita3K ชุดภาษาไทยมีบทสนทนา เมนู คู่มือ และซับคัตซีน 1,130 รายการใน 49 คลิป</p>
+<a class="download" id="release" href="https://github.com/thiwazar/Plaegamekao/releases/download/catherine-full-body-th-v1.0/PCSG01179_TH_rePatch_v1.0.zip">ดาวน์โหลด ZIP rePatch · 2.14 GB</a>
+<p>หลังแตกไฟล์ใช้ 2.42 GB · SHA-256 ของ ZIP<br><code>d3f85f0e0e04886f49be9fdd61cfbb43b2a3c6d9fd8b584aedb037cfb2972184</code></p></section>
+<section><h2>แปะแพตช์บนเว็บ</h2><p>ใช้ Chrome หรือ Edge บนคอมพิวเตอร์ เลือกโฟลเดอร์เกมต้นฉบับที่ถอดรหัสแล้วและ ZIP ด้านบน จากนั้นเลือกโฟลเดอร์ว่างสำหรับเกมภาษาไทย เตรียมพื้นที่ว่าง 4 GB เบราว์เซอร์อ่านและเขียนไฟล์บนเครื่องของคุณ</p>
+<form><label>1. โฟลเดอร์เกมต้นฉบับ PCSG01179 <input id="source" type="file" webkitdirectory multiple required></label>
+<label>2. ไฟล์ ZIP rePatch v1.0 <input id="archive" type="file" accept=".zip" required></label>
+<button id="apply" type="submit">เลือกโฟลเดอร์ปลายทางและแปะแพตช์</button></form><p id="status" role="status" aria-live="polite"></p></section>
+<section><h2>วิธีใช้กับ Vita3K</h2><ol><li>ปิดเกมกับ Vita3K สำรองโฟลเดอร์เกมและเซฟใน <code>ux0/user/&lt;รหัสผู้ใช้&gt;/savedata/PCSG01179</code></li><li>คัดลอกไฟล์ภายในโฟลเดอร์ผลลัพธ์จากหน้าเว็บไปที่ <code>ux0/app/PCSG01179</code> หากใช้ ZIP โดยตรง ให้คัดลอกเฉพาะสิ่งที่อยู่ใน <code>rePatch/PCSG01179/</code> ไปที่เดียวกัน</li><li>ตรวจว่า <code>eboot.bin</code> อยู่ใน <code>ux0/app/PCSG01179/</code> เปิด Vita3K ด้วย Vulkan แล้วเข้าเกม ป้ายหน้าไตเติลจะขึ้นว่า “กดปุ่มใดก็ได้”</li></ol></section>
+<section><h2>บันทึกรุ่น v1.0</h2><time datetime="2026-12-04">4 ธันวาคม 2569</time><p>เพิ่มป้ายไตเติลไทย ฟอนต์ไทย และข้อความฝังภาพวิดีโอ 142 รายการที่ตรวจจากคลิปหลังเข้ารหัส ตรวจไฟล์ rePatch ทั้ง 98 ไฟล์เทียบกับชุดติดตั้งแล้ว</p><p>ยังยืนยันการเซฟแล้วโหลดช่องเดิม ตัว ำ ในบทสนทนาฉากแรก และการเล่นจบทุกเส้นทางไม่ได้ มีรายงานเสียงโทรศัพท์ดังต่อเนื่อง รุ่นนี้ยังไม่ได้ทดสอบบนเครื่อง PS Vita จริง</p></section>
+</main></body></html>
