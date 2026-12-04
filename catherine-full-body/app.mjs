@@ -1,6 +1,4 @@
-const archiveHash = "d3f85f0e0e04886f49be9fdd61cfbb43b2a3c6d9fd8b584aedb037cfb2972184";
-const mailHash = "069da421101ef2105a2d1fdd8cd305755a0712d48001410b39669ada2e2a99f4";
-const mailBase = [61, 161448093, 192099888, "b1ead14eac98310b0778055d865173eba8e885d6acb8fbb2769e96d834ac27ca"];
+const archiveHash = "45ae0533bb3991ad33c6642f70d7a63971f9f9f81c8a3039e872ffa099d96cc2";
 const status = document.querySelector("#status");
 const submit = document.querySelector("#apply");
 
@@ -51,9 +49,9 @@ async function destination(root, path) {
   return (await root.getFileHandle(name, { create: true })).createWritable();
 }
 
-export async function applyPatch(files, archive, root, report, mailArchive) {
+export async function applyPatch(files, archive, root, report) {
   for await (const _ of root.keys()) throw Error("กรุณาเลือกโฟลเดอร์ปลายทางที่ว่าง");
-  const response = await fetch(new URL("./manifest.json", import.meta.url));
+  const response = await fetch(new URL("./manifest.json?v=45ae0533", import.meta.url));
   if (!response.ok) throw Error("โหลดรายการไฟล์รุ่น v1.0 ไม่สำเร็จ");
   const { sources, updates, installedModules } = await response.json();
   const paths = Object.keys(sources);
@@ -61,25 +59,21 @@ export async function applyPatch(files, archive, root, report, mailArchive) {
     file.webkitRelativePath.split("/").slice(1).join("/"), file
   ]));
   for (const path of paths) if (!inputs.has(path)) throw Error("ไม่พบไฟล์ต้นฉบับ · " + path);
-  if (archive.size !== 2140711109) throw Error("ขนาด ZIP ไม่ตรงกับ rePatch v1.0");
+  if (archive.size !== 2144533882) throw Error("กรุณาเลือก ZIP ชุดหลัก v1.0 รวมอัปเดตเมล");
   report("กำลังตรวจ SHA-256 ของ ZIP rePatch");
   await verify(archive.stream(), archiveHash, archive.name);
-  report("กำลังตรวจ ZIP อัปเดตเมล");
-  if (!mailArchive || mailArchive.size !== 161448253) throw Error("กรุณาเลือก ZIP อัปเดตเมลที่ดาวน์โหลดจากหน้านี้");
-  await verify(mailArchive.stream(), mailHash, mailArchive.name);
   const verified = new Map();
   for (const [index, path] of paths.entries()) {
     report(`ตรวจต้นฉบับ ${index + 1}/${paths.length} · ${path}`);
     const accepted = [sources[path], updates[path]?.[3], installedModules[path]];
-    if (path === "data/Base.cpk") accepted.push(mailBase[3]);
+    if (path === "data/Base.cpk") accepted.push("ab42053915640ecdafbbe979ff20670a6387ba2eeaad0bcdc906f9316800fcdc");
     verified.set(path, await verify(inputs.get(path).stream(), accepted, path));
   }
   for (const [index, path] of paths.entries()) {
     report(`สร้างโฟลเดอร์เกมไทย ${index + 1}/${paths.length} · ${path}`);
-    const isMail = path === "data/Base.cpk";
-    const update = isMail ? mailBase : updates[path];
+    const update = updates[path];
     const stream = update
-      ? (isMail ? mailArchive : archive).slice(update[0], update[0] + update[1]).stream().pipeThrough(new DecompressionStream("deflate-raw"))
+      ? archive.slice(update[0], update[0] + update[1]).stream().pipeThrough(new DecompressionStream("deflate-raw"))
       : inputs.get(path).stream();
     await verify(stream, update ? update[3] : verified.get(path), path, await destination(root, path));
   }
@@ -96,7 +90,7 @@ document.querySelector("form").addEventListener("submit", async event => {
   try {
     const root = await window.showDirectoryPicker({ mode: "readwrite" });
     await applyPatch(document.querySelector("#source").files, document.querySelector("#archive").files[0],
-      root, text => { status.textContent = text; }, document.querySelector("#mail-archive").files[0]);
+      root, text => { status.textContent = text; });
     status.textContent = "สร้างโฟลเดอร์เกมไทย v1.0 สำเร็จ ตรวจ SHA-256 ครบ 518 ไฟล์แล้ว";
   } catch (error) {
     status.textContent = error.name === "AbortError" ? "ยกเลิกแล้ว" :
