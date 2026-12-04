@@ -5,18 +5,34 @@ const submit = document.querySelector("#apply");
 async function verify(stream, digest, path, writer) {
   const hash = await hashwasm.createSHA256();
   const reader = stream.getReader();
+  const buffer = writer ? new Uint8Array(2 * 1024 * 1024) : null;
+  let used = 0;
   try {
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
       hash.update(value);
-      if (writer) await writer.write(value);
+      if (writer) {
+        for (let offset = 0; offset < value.length;) {
+          const count = Math.min(value.length - offset, buffer.length - used);
+          buffer.set(value.subarray(offset, offset + count), used);
+          used += count;
+          offset += count;
+          if (used === buffer.length) {
+            await writer.write(buffer);
+            used = 0;
+          }
+        }
+      }
     }
     const actual = hash.digest();
     if (!(Array.isArray(digest) ? digest.includes(actual) : actual === digest)) {
       throw Error("SHA-256 ไม่ตรงกับรุ่นที่รองรับ · " + path);
     }
-    if (writer) await writer.close();
+    if (writer) {
+      if (used) await writer.write(buffer.subarray(0, used));
+      await writer.close();
+    }
     return actual;
   } catch (error) {
     if (writer) await writer.abort().catch(() => {});
